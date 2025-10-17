@@ -15,7 +15,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.panaderia.ui.components.PanaderiaFooter
-import com.example.panaderia.ui.components.PanaderiaHeader
 import com.example.panaderia.ui.components.ProductoCarousel
 import com.example.panaderia.ui.theme.*
 import com.example.panaderia.viewmodel.HomeViewModel
@@ -31,53 +30,46 @@ fun LandingPageScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(CremaPastel)
+            .verticalScroll(rememberScrollState())
     ) {
-        PanaderiaHeader()
+        // Hero Section
+        HeroSection()
 
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-        ) {
-            // Hero Section
-            HeroSection()
+        Spacer(modifier = Modifier.height(24.dp))
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Carrusel de productos destacados
-            if (isLoading) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(300.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator(color = Chocolate)
-                }
-            } else {
-                ProductoCarousel(productos = productosDestacados)
+        // Carrusel de productos destacados
+        if (isLoading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(300.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(color = Chocolate)
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Sección de historia
-            HistoriaSection()
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Sección de promociones
-            PromocionesSection()
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Sección de impacto comunitario
-            ImpactoComunitarioSection()
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Footer
-            PanaderiaFooter()
+        } else {
+            ProductoCarousel(productos = productosDestacados)
         }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Sección de historia
+        HistoriaSection()
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Sección de promociones
+        PromocionesSection()
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Sección de impacto comunitario
+        ImpactoComunitarioSection()
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Footer
+        PanaderiaFooter()
     }
 }
 

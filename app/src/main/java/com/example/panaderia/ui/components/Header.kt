@@ -19,7 +19,8 @@ import com.example.panaderia.ui.theme.RosaSuave
 @Composable
 fun PanaderiaHeader(
     onMenuClick: () -> Unit = {},
-    onCartClick: () -> Unit = {}
+    onCartClick: () -> Unit = {},
+    showBanner: Boolean = true
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -68,20 +69,22 @@ fun PanaderiaHeader(
                 }
             }
 
-            // Banner de aniversario
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(DoradoSuave)
-                    .padding(vertical = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "🎉 Celebrando 50 años de dulzura 🎉",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Chocolate,
-                    textAlign = TextAlign.Center
-                )
+            // Banner de aniversario (opcional)
+            if (showBanner) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(DoradoSuave)
+                        .padding(vertical = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "🎉 Celebrando 50 años de dulzura 🎉",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Chocolate,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
     }
