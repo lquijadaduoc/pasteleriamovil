@@ -24,14 +24,14 @@ import java.util.*
 
 @Composable
 fun ProductoDetalleScreen(
-    productoId: Int,
+    productoId: String,
     viewModel: ProductoViewModel = viewModel()
 ) {
     val producto by viewModel.producto.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
     LaunchedEffect(productoId) {
-        viewModel.cargarProducto(productoId)
+        viewModel.cargarProductoPorCodigo(productoId)
     }
 
     Column(
@@ -248,4 +248,3 @@ fun DetalleRow(label: String, value: String) {
         )
     }
 }
-

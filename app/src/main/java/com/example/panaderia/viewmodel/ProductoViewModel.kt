@@ -29,5 +29,15 @@ class ProductoViewModel : ViewModel() {
             }
         }
     }
-}
 
+    fun cargarProductoPorCodigo(codigo: String) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            try {
+                _producto.value = repository.obtenerProductoPorCodigo(codigo)
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+}

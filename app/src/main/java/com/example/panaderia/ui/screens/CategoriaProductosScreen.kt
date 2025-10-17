@@ -30,7 +30,7 @@ import java.util.*
 fun CategoriaProductosScreen(
     categoriaId: String,
     viewModel: CategoriaProductosViewModel = viewModel(),
-    onProductoClick: (Int) -> Unit
+    onProductoClick: (String) -> Unit
 ) {
     val categoria by viewModel.categoria.collectAsState()
     val productos by viewModel.productos.collectAsState()
@@ -127,7 +127,7 @@ fun CategoriaProductosScreen(
                         items(productos) { producto ->
                             ProductoGridCard(
                                 producto = producto,
-                                onClick = { onProductoClick(producto.id) }
+                                onClick = { onProductoClick(producto.codigo) }
                             )
                         }
                     }
@@ -210,4 +210,3 @@ fun ProductoGridCard(
         }
     }
 }
-

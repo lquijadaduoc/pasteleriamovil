@@ -21,6 +21,8 @@ import com.example.panaderia.viewmodel.HomeViewModel
 
 @Composable
 fun LandingPageScreen(
+    onNavigateToCatalogo: () -> Unit = {},
+    onNavigateToProducto: (String) -> Unit = {},
     viewModel: HomeViewModel = viewModel()
 ) {
     val productosDestacados by viewModel.productosDestacados.collectAsState()
@@ -33,7 +35,7 @@ fun LandingPageScreen(
             .verticalScroll(rememberScrollState())
     ) {
         // Hero Section
-        HeroSection()
+        HeroSection(onVerCatalogoClick = onNavigateToCatalogo)
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -48,7 +50,12 @@ fun LandingPageScreen(
                 CircularProgressIndicator(color = Chocolate)
             }
         } else {
-            ProductoCarousel(productos = productosDestacados)
+            ProductoCarousel(
+                productos = productosDestacados,
+                onProductoClick = { producto ->
+                    onNavigateToProducto(producto.codigo)
+                }
+            )
         }
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -74,7 +81,7 @@ fun LandingPageScreen(
 }
 
 @Composable
-fun HeroSection() {
+fun HeroSection(onVerCatalogoClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -108,7 +115,7 @@ fun HeroSection() {
             )
             Spacer(modifier = Modifier.height(24.dp))
             Button(
-                onClick = { /* TODO: Navegar al catálogo */ },
+                onClick = onVerCatalogoClick,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Chocolate,
                     contentColor = CremaPastel

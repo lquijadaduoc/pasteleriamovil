@@ -37,14 +37,13 @@ fun PanaderiaNavigation() {
                 currentRoute = currentRoute,
                 onNavigate = { route ->
                     navController.navigate(route) {
-                        // Pop up to the start destination to avoid building up a large stack
+                        // Limpiamos el back stack para todas las pantallas principales
                         popUpTo(Screen.Inicio.route) {
-                            saveState = true
+                            inclusive = (route == Screen.Inicio.route)
+                            saveState = false
                         }
-                        // Avoid multiple copies of the same destination
                         launchSingleTop = true
-                        // Restore state when reselecting a previously selected item
-                        restoreState = true
+                        restoreState = false
                     }
                 },
                 onCloseDrawer = {
@@ -77,7 +76,14 @@ fun PanaderiaNavigation() {
             ) {
                 // Pantalla de Inicio (Landing Page)
                 composable(Screen.Inicio.route) {
-                    LandingPageScreen()
+                    LandingPageScreen(
+                        onNavigateToCatalogo = {
+                            navController.navigate(Screen.Catalogo.route)
+                        },
+                        onNavigateToProducto = { productoCodigo ->
+                            navController.navigate(Screen.Producto.createRoute(productoCodigo))
+                        }
+                    )
                 }
 
                 // Pantalla de Catálogo
@@ -99,8 +105,8 @@ fun PanaderiaNavigation() {
                     val categoriaId = backStackEntry.arguments?.getString("categoriaId") ?: ""
                     CategoriaProductosScreen(
                         categoriaId = categoriaId,
-                        onProductoClick = { productoId ->
-                            navController.navigate(Screen.Producto.createRoute(productoId))
+                        onProductoClick = { productoCodigo ->
+                            navController.navigate(Screen.Producto.createRoute(productoCodigo))
                         }
                     )
                 }
@@ -109,16 +115,22 @@ fun PanaderiaNavigation() {
                 composable(
                     route = Screen.Producto.route,
                     arguments = listOf(
-                        navArgument("productoId") { type = NavType.IntType }
+                        navArgument("productoId") { type = NavType.StringType }
                     )
                 ) { backStackEntry ->
-                    val productoId = backStackEntry.arguments?.getInt("productoId") ?: 0
+                    val productoId = backStackEntry.arguments?.getString("productoId") ?: ""
                     ProductoDetalleScreen(productoId = productoId)
                 }
 
                 // Pantalla de Registro
                 composable(Screen.Registro.route) {
-                    RegistroScreen()
+                    RegistroScreen(
+                        onNavigateToLogin = {
+                            navController.navigate(Screen.Login.route) {
+                                popUpTo(Screen.Registro.route) { inclusive = true }
+                            }
+                        }
+                    )
                 }
 
                 // Pantalla de Login
