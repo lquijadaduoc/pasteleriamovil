@@ -37,11 +37,11 @@ app/
 
 ## ✨ Características Implementadas
 
-### Landing Page
+### 🏠 Landing Page
 - ✅ Header con navegación y carrito
 - ✅ Banner de aniversario (50 años)
-- ✅ Hero section con mensaje principal
-- ✅ Carrusel de productos destacados
+- ✅ Hero section con mensaje principal y botón "Ver Catálogo"
+- ✅ Carrusel de productos destacados (navegación al detalle)
 - ✅ Sección de historia (Récord Guinness 1995)
 - ✅ Promociones especiales:
   - 50% descuento para mayores de 50 años
@@ -50,16 +50,77 @@ app/
 - ✅ Impacto comunitario
 - ✅ Footer con información de contacto
 
+### 📱 Navegación
+- ✅ Navigation Drawer con menú lateral
+- ✅ Navegación entre pantallas con back stack limpio
+- ✅ Botones del drawer: Inicio, Catálogo, Registro, Login, Contacto
+
+### 🛍️ Catálogo de Productos
+- ✅ Página de categorías con 8 categorías:
+  - Tortas Cuadradas
+  - Tortas Circulares
+  - Postres Individuales
+  - Productos Sin Azúcar
+  - Pastelería Tradicional
+  - Productos Sin Gluten
+  - Productos Vegana
+  - Tortas Especiales
+- ✅ 16 productos completos con descripciones detalladas
+- ✅ Vista de productos por categoría
+- ✅ Navegación al detalle de producto
+
+### 📄 Detalle de Producto
+- ✅ Información completa del producto
+- ✅ Código, nombre, descripción y precio
+- ✅ Detalles (tipo, tamaño, forma, personalización)
+- ✅ Botón "Agregar al Carrito" (UI)
+- ✅ Diseño atractivo con emojis y cards
+
+### 👤 Registro de Usuarios
+- ✅ Formulario completo de registro
+- ✅ Validaciones en tiempo real:
+  - Nombre requerido
+  - Email con formato válido
+  - Fecha de nacimiento (formato DD/MM/AAAA)
+  - Contraseña mínima 6 caracteres
+  - Confirmación de contraseña
+- ✅ Modal de éxito atractivo
+- ✅ Campo para código promocional
+- ✅ Información de beneficios
+
+### 🔐 Login
+- ✅ Formulario de inicio de sesión
+- ✅ Email y contraseña
+- ✅ Opción "Recordarme"
+- ✅ Link a recuperación de contraseña
+- ✅ Link a registro
+
+### 📞 Contacto
+- ✅ Información de contacto completa
+- ✅ Formulario de contacto con validaciones
+- ✅ Dirección, teléfono, email, horario
+
 ## 🎯 Requerimientos del Proyecto
 
-### Funcionales (Por Implementar)
-- [ ] Registro y autenticación de usuarios
+### Funcionales Implementados ✅
+- ✅ Registro de usuarios con validaciones
+- ✅ Login de usuarios
+- ✅ Catálogo completo de productos (8 categorías, 16 productos)
+- ✅ Detalle de productos
+- ✅ Navegación completa entre pantallas
+- ✅ Sistema de datos local con diccionarios
+- ✅ Formulario de contacto
+
+### Funcionales Pendientes 📋
+- [ ] Autenticación real con backend
 - [ ] Gestión de perfiles de usuario
-- [ ] Catálogo completo de productos con filtros
 - [ ] Carrito de compras funcional
-- [ ] Procesamiento de pedidos
+- [ ] Procesamiento de pedidos y boletas
 - [ ] Sistema de seguimiento de envíos
-- [ ] Personalización de productos
+- [ ] Personalización de productos (mensajes, tamaños)
+- [ ] Sistema de descuentos automáticos
+- [ ] Integración con redes sociales
+- [ ] Búsqueda avanzada con filtros
 
 ### No Funcionales
 - ✅ Diseño responsive y atractivo
@@ -126,22 +187,25 @@ data class Producto(
 
 ### Implementadas
 - ✅ **Landing Page**: Página principal con información institucional y productos destacados
+- ✅ **Catálogo**: Página con lista de productos y filtros por categoría
+- ✅ **Detalle de Producto**: Información detallada de cada producto
+- ✅ **Registro**: Formulario para crear una cuenta nueva
+- ✅ **Login**: Formulario para acceder a cuentas existentes
+- ✅ **Contacto**: Información y formulario de contacto
 
 ### Por Implementar
-- [ ] Catálogo de productos
-- [ ] Detalle de producto
+- [ ] Gestión de perfiles de usuario
 - [ ] Carrito de compras
 - [ ] Proceso de checkout
-- [ ] Perfil de usuario
 - [ ] Historial de pedidos
 
 ## 🎯 Próximos Pasos
 
-1. Implementar navegación entre pantallas (Navigation Compose)
-2. Crear pantalla de catálogo con filtros
-3. Implementar detalle de producto con personalización
+1. ~~Implementar navegación entre pantallas (Navigation Compose)~~ ✅ Completado
+2. ~~Crear pantalla de catálogo con filtros~~ ✅ Completado
+3. ~~Implementar detalle de producto con personalización~~ ✅ Completado
 4. Desarrollar sistema de carrito de compras
-5. Integrar autenticación de usuarios
+5. Integrar autenticación de usuarios con backend
 6. Implementar proceso de checkout
 7. Agregar persistencia de datos (Room)
 8. Integrar API backend
@@ -154,11 +218,15 @@ La Pastelería 1000 Sabores fue fundada en 1975 y es conocida por:
 - Colaboración con estudiantes de gastronomía de Duoc UC
 - Más de 1000 recetas únicas
 
+## 👨‍💻 Desarrolladores
+
+Proyecto académico desarrollado por estudiantes de **Duoc UC Viña del Mar**
+
 ## 📄 Licencia
 
-Proyecto académico - Pastelería 1000 Sabores © 2025
+Proyecto Académico - Pastelería 1000 Sabores © 2025  
+Duoc UC Viña del Mar
 
 ---
 
-**Desarrollado con ❤️ usando Jetpack Compose**
-
+**💻 "El código es poesía, y cada línea cuenta una historia. Aquí escribimos el futuro, un commit a la vez." 🚀**
