@@ -1,0 +1,190 @@
+📦 GUÍA COMPLETA: CREAR GITHUB RELEASE CON APK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Esta guía te ayudará a crear un Release en GitHub y subir tu APK
+para que cualquiera pueda descargarlo e instalarlo.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 1: GENERAR EL APK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Opción A - Desde Android Studio (MÁS FÁCIL):
+   1. Abre tu proyecto en Android Studio
+   2. Ve al menú: Build → Build Bundle(s) / APK(s) → Build APK(s)
+   3. Espera a que compile (2-5 minutos)
+   4. Click en "locate" en la notificación
+   5. Encontrarás el archivo: app-debug.apk
+
+Opción B - Con script (si tienes Java configurado):
+   ./generar_apk.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 2: RENOMBRAR EL APK (Opcional pero recomendado)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Renombra el archivo con un nombre más descriptivo:
+
+De:  app-debug.apk
+A:   Pasteleria-1000-Sabores-v1.0.apk
+
+Esto hace que sea más profesional y fácil de identificar.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 3: SUBIR TU COMMIT A GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Antes de crear el Release, asegúrate de tener tu código en GitHub:
+
+   git push origin featureComienzo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 4: CREAR EL RELEASE EN GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  Ve a tu repositorio en GitHub:
+   https://github.com/david17cor/pasteleriamilsabores
+
+2️⃣  Haz click en "Releases" (en el menú lateral derecho)
+
+3️⃣  Haz click en "Create a new release" o "Draft a new release"
+
+4️⃣  Completa la información del release:
+
+   📌 Tag version:
+      v1.0.0
+      (Esto crea una etiqueta de versión)
+
+   📝 Release title:
+      Pastelería 1000 Sabores - v1.0.0
+
+   📄 Descripción del release (copia y pega esto):
+   ──────────────────────────────────────────────────
+
+   # 🎂 Pastelería 1000 Sabores - Primera Versión
+
+   ## ✨ Funcionalidades Implementadas
+
+   ### 🏠 Landing Page
+   - Hero section con mensaje principal
+   - Carrusel de productos destacados
+   - Historia de la pastelería (Récord Guinness 1995)
+   - Promociones especiales de 50 aniversario
+   - Impacto comunitario
+
+   ### 🛍️ Catálogo de Productos
+   - 8 categorías de productos
+   - 16 productos completos con descripciones
+   - Navegación al detalle de cada producto
+
+   ### 📱 Navegación Completa
+   - Navigation Drawer con menú lateral
+   - Navegación entre pantallas fluida
+   - Back stack optimizado
+
+   ### 👤 Registro y Login
+   - Formulario de registro con validaciones
+   - Modal de éxito atractivo
+   - Sistema de códigos promocionales
+   - Formulario de login
+
+   ### 📞 Contacto
+   - Información de contacto completa
+   - Formulario de contacto
+
+   ## 📱 Instalación
+
+   1. Descarga el archivo **Pasteleria-1000-Sabores-v1.0.apk**
+   2. Copia el archivo a tu teléfono Android
+   3. Abre el archivo en tu teléfono
+   4. Permite la instalación de aplicaciones de fuentes desconocidas (si te lo pide)
+   5. Toca "Instalar"
+   6. ¡Listo! Busca la app "Panaderia" en tu teléfono
+
+   ## 📋 Requisitos
+
+   - Android 9.0 (API 28) o superior
+   - ~15-20 MB de espacio libre
+
+   ## 👨‍💻 Desarrolladores
+
+   Proyecto académico desarrollado por estudiantes de **Duoc UC Viña del Mar**
+
+   ## 🎨 Tecnologías
+
+   - Kotlin
+   - Jetpack Compose
+   - Material Design 3
+   - MVVM Architecture
+
+   ---
+
+   **💻 "El código es poesía, y cada línea cuenta una historia. Aquí escribimos el futuro, un commit a la vez." 🚀**
+
+   ──────────────────────────────────────────────────
+
+5️⃣  Adjuntar el APK:
+
+   - Arrastra el archivo APK a la sección "Attach binaries"
+   - O haz click en "Attach binaries by dropping them here or selecting them"
+   - Selecciona tu archivo: Pasteleria-1000-Sabores-v1.0.apk
+
+6️⃣  Elige el tipo de release:
+
+   ☑️ Set as the latest release
+
+   (Deja sin marcar "Set as a pre-release" si es una versión estable)
+
+7️⃣  Haz click en "Publish release"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 5: COMPARTIR EL RELEASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Una vez publicado, tu APK estará disponible en:
+
+   https://github.com/david17cor/pasteleriamilsabores/releases/tag/v1.0.0
+
+Puedes compartir este link para que otros:
+✅ Vean las funcionalidades implementadas
+✅ Descarguen el APK directamente
+✅ Lo instalen en sus teléfonos Android
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 TIPS PROFESIONALES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Usa versionado semántico:
+   v1.0.0 = Primera versión
+   v1.1.0 = Nuevas funcionalidades
+   v1.0.1 = Corrección de bugs
+
+2. Incluye screenshots en la descripción del release:
+   - Puedes añadir imágenes arrastrándolas a la descripción
+
+3. Escribe changelogs claros:
+   - Lista qué hay de nuevo
+   - Lista qué se corrigió
+   - Lista qué se mejoró
+
+4. Para tu CV/Portafolio:
+   - Añade el link del release en tu CV
+   - Muestra que tienes experiencia con CI/CD básico
+   - Demuestra que sabes distribuir aplicaciones
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 LINKS ÚTILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tu repositorio:
+https://github.com/david17cor/pasteleriamilsabores
+
+Releases (después de crear):
+https://github.com/david17cor/pasteleriamilsabores/releases
+
+Documentación GitHub Releases:
+https://docs.github.com/en/repositories/releasing-projects-on-github
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+¿Dudas o problemas? Revisa el README.md del proyecto.
+

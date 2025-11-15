@@ -12,4 +12,13 @@ sealed class Screen(val route: String, val title: String) {
     object Registro : Screen("registro", "Registrarse")
     object Login : Screen("login", "Iniciar Sesión")
     object Contacto : Screen("contacto", "Contacto")
+    object Carrito : Screen("carrito", "Carrito")
+    object Checkout : Screen("checkout", "Checkout")
+    object Pedidos : Screen("pedidos", "Mis Pedidos")
+    object Usuarios : Screen("usuarios", "Usuarios")
+    object Dashboard : Screen("dashboard", "Dashboard")
+    object AuthTest : Screen("auth_test", "Prueba Firebase Auth")
+    object CrearPedido : Screen("crear_pedido", "Crear Pedido")
+    object MantenedorProductos : Screen("mantenedor_productos", "Mantenedor de Productos")
+    object VentasDirectas : Screen("ventas_directas", "Ventas Directas")
 }

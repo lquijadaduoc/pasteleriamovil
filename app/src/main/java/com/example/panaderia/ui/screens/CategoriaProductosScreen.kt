@@ -127,7 +127,7 @@ fun CategoriaProductosScreen(
                         items(productos) { producto ->
                             ProductoGridCard(
                                 producto = producto,
-                                onClick = { onProductoClick(producto.codigo) }
+                                onClick = { onProductoClick(producto.codigo ?: "") }
                             )
                         }
                     }
@@ -172,7 +172,7 @@ fun ProductoGridCard(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = producto.imagenUrl,
+                    text = producto.imagenUrl ?: "🍰",
                     style = MaterialTheme.typography.displayMedium
                 )
             }
@@ -181,14 +181,14 @@ fun ProductoGridCard(
 
             // Código del producto
             Text(
-                text = producto.codigo,
+                text = producto.codigo ?: "Sin código",
                 style = MaterialTheme.typography.labelSmall,
                 color = GrisClaro
             )
 
             // Nombre del producto
             Text(
-                text = producto.nombre,
+                text = producto.nombre ?: "Sin nombre",
                 style = MaterialTheme.typography.titleSmall,
                 color = Chocolate,
                 maxLines = 2,
@@ -202,7 +202,7 @@ fun ProductoGridCard(
             // Precio
             val formatoPrecio = NumberFormat.getCurrencyInstance(Locale("es", "CL"))
             Text(
-                text = formatoPrecio.format(producto.precio),
+                text = formatoPrecio.format(producto.precio ?: 0.0),
                 style = MaterialTheme.typography.titleMedium,
                 color = Chocolate,
                 modifier = Modifier.padding(top = 4.dp)

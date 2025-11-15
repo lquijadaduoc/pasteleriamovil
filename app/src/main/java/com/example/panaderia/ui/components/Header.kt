@@ -20,7 +20,8 @@ import com.example.panaderia.ui.theme.RosaSuave
 fun PanaderiaHeader(
     onMenuClick: () -> Unit = {},
     onCartClick: () -> Unit = {},
-    showBanner: Boolean = true
+    showBanner: Boolean = true,
+    cartItemCount: Int = 0
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -60,12 +61,29 @@ fun PanaderiaHeader(
                     )
                 }
 
-                IconButton(onClick = onCartClick) {
-                    Icon(
-                        imageVector = Icons.Default.ShoppingCart,
-                        contentDescription = "Carrito",
-                        tint = Chocolate
-                    )
+                // Ícono del carrito con badge
+                BadgedBox(
+                    badge = {
+                        if (cartItemCount > 0) {
+                            Badge(
+                                containerColor = Chocolate,
+                                contentColor = RosaSuave
+                            ) {
+                                Text(
+                                    text = if (cartItemCount > 99) "99+" else cartItemCount.toString(),
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                        }
+                    }
+                ) {
+                    IconButton(onClick = onCartClick) {
+                        Icon(
+                            imageVector = Icons.Default.ShoppingCart,
+                            contentDescription = "Carrito",
+                            tint = Chocolate
+                        )
+                    }
                 }
             }
 

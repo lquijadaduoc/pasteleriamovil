@@ -5,55 +5,42 @@ import com.example.panaderia.data.model.CategoriaType
 
 class CategoriaRepository {
 
+    // Mapeo de IDs locales a nombres de categoría de la API
+    private fun mapCategoriaIdToApiName(id: String): String {
+        return when (id) {
+            "TC", "TT", "TE" -> "tortas"
+            "PT", "PI" -> "pasteles"
+            "PG" -> "galletas"
+            "PSA", "PV" -> "postres"
+            else -> id.lowercase()
+        }
+    }
+
     fun obtenerTodasLasCategorias(): List<Categoria> {
         return listOf(
             Categoria(
-                id = "TC",
-                nombre = "Tortas Cuadradas",
-                descripcion = "Deliciosas tortas de forma cuadrada, perfectas para celebraciones y eventos especiales",
+                id = "tortas",
+                nombre = "Tortas",
+                descripcion = "Deliciosas tortas de diversos tamaños y formas, perfectas para celebraciones",
                 icono = "🎂"
             ),
             Categoria(
-                id = "TT",
-                nombre = "Tortas Circulares",
-                descripcion = "Tortas tradicionales circulares con diversos sabores y decoraciones",
+                id = "pasteles",
+                nombre = "Pasteles",
+                descripcion = "Pasteles tradicionales con diversos sabores y decoraciones",
                 icono = "🍰"
             ),
             Categoria(
-                id = "PI",
-                nombre = "Postres Individuales",
-                descripcion = "Postres en porciones individuales, ideales para degustar en cualquier momento",
+                id = "galletas",
+                nombre = "Galletas",
+                descripcion = "Galletas artesanales con ingredientes de primera calidad",
+                icono = "🍪"
+            ),
+            Categoria(
+                id = "postres",
+                nombre = "Postres",
+                descripcion = "Postres variados para endulzar cualquier momento",
                 icono = "🧁"
-            ),
-            Categoria(
-                id = "PSA",
-                nombre = "Productos Sin Azúcar",
-                descripcion = "Opciones saludables sin azúcar añadida, sin sacrificar el sabor",
-                icono = "🍃"
-            ),
-            Categoria(
-                id = "PT",
-                nombre = "Pastelería Tradicional",
-                descripcion = "Recetas tradicionales que han pasado de generación en generación",
-                icono = "🥐"
-            ),
-            Categoria(
-                id = "PG",
-                nombre = "Productos Sin Gluten",
-                descripcion = "Deliciosas opciones sin gluten para todos los gustos",
-                icono = "🌾"
-            ),
-            Categoria(
-                id = "PV",
-                nombre = "Productos Vegana",
-                descripcion = "Productos 100% veganos, sin ingredientes de origen animal",
-                icono = "🌱"
-            ),
-            Categoria(
-                id = "TE",
-                nombre = "Tortas Especiales",
-                descripcion = "Tortas diseñadas para ocasiones especiales y celebraciones únicas",
-                icono = "🎉"
             )
         )
     }
@@ -61,5 +48,8 @@ class CategoriaRepository {
     fun obtenerCategoriaPorId(id: String): Categoria? {
         return obtenerTodasLasCategorias().find { it.id == id }
     }
-}
 
+    fun getApiCategoryName(id: String): String {
+        return mapCategoriaIdToApiName(id)
+    }
+}

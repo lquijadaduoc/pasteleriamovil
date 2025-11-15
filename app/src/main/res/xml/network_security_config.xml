@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">168.197.50.14</domain>
+    </domain-config>
+    <!-- Fallback: permitir cleartext para debug builds globalmente (opcional) -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
+

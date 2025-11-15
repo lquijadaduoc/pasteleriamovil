@@ -11,6 +11,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -27,6 +28,9 @@ fun LandingPageScreen(
 ) {
     val productosDestacados by viewModel.productosDestacados.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
+    val error by viewModel.error.collectAsState()
+    val useOfflineMode by viewModel.useOfflineMode.collectAsState()
+    val apiHealthStatus by viewModel.apiHealthStatus.collectAsState()
 
     Column(
         modifier = Modifier
@@ -34,6 +38,15 @@ fun LandingPageScreen(
             .background(CremaPastel)
             .verticalScroll(rememberScrollState())
     ) {
+        // Indicador de estado de la API
+        if (useOfflineMode) {
+            ApiStatusBanner(
+                isOffline = true,
+                message = error ?: "Modo offline",
+                onRetry = { viewModel.reintentar() }
+            )
+        }
+
         // Hero Section
         HeroSection(onVerCatalogoClick = onNavigateToCatalogo)
 
@@ -47,13 +60,23 @@ fun LandingPageScreen(
                     .height(300.dp),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = Chocolate)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    CircularProgressIndicator(color = Chocolate)
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = "Verificando conexión...",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MarronOscuro
+                    )
+                }
             }
         } else {
             ProductoCarousel(
                 productos = productosDestacados,
                 onProductoClick = { producto ->
-                    onNavigateToProducto(producto.codigo)
+                    producto.codigo?.let { codigo ->
+                        onNavigateToProducto(codigo)
+                    }
                 }
             )
         }
@@ -359,5 +382,57 @@ fun ImpactStat(numero: String, descripcion: String) {
             color = GrisClaro,
             textAlign = TextAlign.Center
         )
+    }
+}
+
+@Composable
+fun ApiStatusBanner(
+    isOffline: Boolean,
+    message: String,
+    onRetry: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp),
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isOffline) RosaSuave else Color.Transparent
+        ),
+        elevation = CardDefaults.cardElevation(4.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Chocolate,
+                modifier = Modifier.weight(1f)
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            if (isOffline) {
+                Button(
+                    onClick = onRetry,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Chocolate,
+                        contentColor = CremaPastel
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.height(40.dp)
+                ) {
+                    Text(
+                        text = "Reintentar",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            }
+        }
     }
 }

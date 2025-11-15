@@ -1,237 +1,261 @@
+@file:Suppress("UNUSED_PARAMETER")
+
 package com.example.panaderia.data.repository
 
+import android.util.Log
 import com.example.panaderia.data.model.FormaProducto
 import com.example.panaderia.data.model.Producto
 import com.example.panaderia.data.model.Tamano
 import com.example.panaderia.data.model.TipoProducto
+import com.example.panaderia.network.RetrofitClient
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import retrofit2.HttpException
+import java.io.IOException
+import java.net.SocketTimeoutException
 
 class ProductoRepository {
 
-    fun obtenerTodosLosProductos(): List<Producto> {
-        return listOf(
-            // Tortas Cuadradas
-            Producto(
-                id = 1,
-                codigo = "TC001",
-                nombre = "Torta Cuadrada de Chocolate",
-                descripcion = "Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales.",
-                precio = 45000.0,
-                imagenUrl = "🍫",
-                tipo = TipoProducto.TORTA,
-                categoria = "TC",
-                tamano = Tamano.MEDIANO,
-                forma = FormaProducto.CUADRADA
-            ),
-            Producto(
-                id = 2,
-                codigo = "TC002",
-                nombre = "Torta Cuadrada de Frutas",
-                descripcion = "Una mezcla de frutas frescas y crema chantilly sobre un suave bizcocho de vainilla, ideal para celebraciones.",
-                precio = 50000.0,
-                imagenUrl = "🍓",
-                tipo = TipoProducto.TORTA,
-                categoria = "TC",
-                tamano = Tamano.MEDIANO,
-                forma = FormaProducto.CUADRADA
-            ),
+    companion object {
+        private const val TAG = "ProductoRepository"
+    }
 
-            // Tortas Circulares
-            Producto(
-                id = 3,
-                codigo = "TT001",
-                nombre = "Torta Circular de Vainilla",
-                descripcion = "Bizcocho de vainilla clásico relleno con crema pastelera y cubierto con un glaseado dulce, perfecto para cualquier ocasión.",
-                precio = 40000.0,
-                imagenUrl = "🎂",
-                tipo = TipoProducto.TORTA,
-                categoria = "TT",
-                tamano = Tamano.MEDIANO,
-                forma = FormaProducto.CIRCULAR
-            ),
-            Producto(
-                id = 4,
-                codigo = "TT002",
-                nombre = "Torta Circular de Manjar",
-                descripcion = "Torta tradicional chilena con manjar y nueces, un deleite para los amantes de los sabores dulces y clásicos.",
-                precio = 42000.0,
-                imagenUrl = "🍰",
-                tipo = TipoProducto.TORTA,
-                categoria = "TT",
-                tamano = Tamano.MEDIANO,
-                forma = FormaProducto.CIRCULAR
-            ),
+    private val localProducts by lazy { crearProductosLocal() }
 
-            // Postres Individuales
-            Producto(
-                id = 5,
-                codigo = "PI001",
-                nombre = "Mousse de Chocolate",
-                descripcion = "Postre individual cremoso y suave, hecho con chocolate de alta calidad, ideal para los amantes del chocolate.",
-                precio = 5000.0,
-                imagenUrl = "🍫",
-                tipo = TipoProducto.POSTRE,
-                categoria = "PI",
-                tamano = Tamano.PEQUENO,
-                permitePersonalizacion = false
-            ),
-            Producto(
-                id = 6,
-                codigo = "PI002",
-                nombre = "Tiramisú Clásico",
-                descripcion = "Un postre italiano individual con capas de café, mascarpone y cacao, perfecto para finalizar cualquier comida.",
-                precio = 5500.0,
-                imagenUrl = "☕",
-                tipo = TipoProducto.POSTRE,
-                categoria = "PI",
-                tamano = Tamano.PEQUENO,
-                permitePersonalizacion = false
-            ),
-
-            // Productos Sin Azúcar
-            Producto(
-                id = 7,
-                codigo = "PSA001",
-                nombre = "Torta Sin Azúcar de Naranja",
-                descripcion = "Torta ligera y deliciosa, endulzada naturalmente, ideal para quienes buscan opciones más saludables.",
-                precio = 48000.0,
-                imagenUrl = "🍊",
-                tipo = TipoProducto.TORTA,
-                categoria = "PSA",
-                tamano = Tamano.MEDIANO,
-                forma = FormaProducto.CIRCULAR
-            ),
-            Producto(
-                id = 8,
-                codigo = "PSA002",
-                nombre = "Cheesecake Sin Azúcar",
-                descripcion = "Suave y cremoso, este cheesecake es una opción perfecta para disfrutar sin culpa.",
-                precio = 47000.0,
-                imagenUrl = "🧀",
-                tipo = TipoProducto.PASTEL,
-                categoria = "PSA",
-                tamano = Tamano.MEDIANO,
-                forma = FormaProducto.CIRCULAR
-            ),
-
-            // Pastelería Tradicional
-            Producto(
-                id = 9,
-                codigo = "PT001",
-                nombre = "Empanada de Manzana",
-                descripcion = "Pastelería tradicional rellena de manzanas especiadas, perfecta para un dulce desayuno o merienda.",
-                precio = 3000.0,
-                imagenUrl = "🥐",
-                tipo = TipoProducto.PASTEL,
-                categoria = "PT",
-                tamano = Tamano.PEQUENO,
-                permitePersonalizacion = false
-            ),
-            Producto(
-                id = 10,
-                codigo = "PT002",
-                nombre = "Tarta de Santiago",
-                descripcion = "Tradicional tarta española hecha con almendras, azúcar, y huevos, una delicia para los amantes de los postres clásicos.",
-                precio = 6000.0,
-                imagenUrl = "🥧",
-                tipo = TipoProducto.PASTEL,
-                categoria = "PT",
-                tamano = Tamano.PEQUENO,
-                permitePersonalizacion = false
-            ),
-
-            // Productos Sin Gluten
-            Producto(
-                id = 11,
-                codigo = "PG001",
-                nombre = "Brownie Sin Gluten",
-                descripcion = "Rico y denso, este brownie es perfecto para quienes necesitan evitar el gluten sin sacrificar el sabor.",
-                precio = 4000.0,
-                imagenUrl = "🍫",
-                tipo = TipoProducto.PASTEL,
-                categoria = "PG",
-                tamano = Tamano.PEQUENO,
-                permitePersonalizacion = false
-            ),
-            Producto(
-                id = 12,
-                codigo = "PG002",
-                nombre = "Pan Sin Gluten",
-                descripcion = "Suave y esponjoso, ideal para sándwiches o para acompañar cualquier comida.",
-                precio = 3500.0,
-                imagenUrl = "🍞",
-                tipo = TipoProducto.PASTEL,
-                categoria = "PG",
-                tamano = Tamano.PEQUENO,
-                permitePersonalizacion = false
-            ),
-
-            // Productos Vegana
-            Producto(
-                id = 13,
-                codigo = "PV001",
-                nombre = "Torta Vegana de Chocolate",
-                descripcion = "Torta de chocolate húmeda y deliciosa, hecha sin productos de origen animal, perfecta para veganos.",
-                precio = 50000.0,
-                imagenUrl = "🌱",
-                tipo = TipoProducto.TORTA,
-                categoria = "PV",
-                tamano = Tamano.MEDIANO,
-                forma = FormaProducto.CIRCULAR
-            ),
-            Producto(
-                id = 14,
-                codigo = "PV002",
-                nombre = "Galletas Veganas de Avena",
-                descripcion = "Crujientes y sabrosas, estas galletas son una excelente opción para un snack saludable y vegano.",
-                precio = 4500.0,
-                imagenUrl = "🍪",
-                tipo = TipoProducto.GALLETA,
-                categoria = "PV",
-                tamano = Tamano.PEQUENO,
-                permitePersonalizacion = false
-            ),
-
-            // Tortas Especiales
-            Producto(
-                id = 15,
-                codigo = "TE001",
-                nombre = "Torta Especial de Cumpleaños",
-                descripcion = "Diseñada especialmente para celebraciones, personalizable con decoraciones y mensajes únicos.",
-                precio = 55000.0,
-                imagenUrl = "🎉",
-                tipo = TipoProducto.TORTA,
-                categoria = "TE",
-                tamano = Tamano.GRANDE,
-                forma = FormaProducto.CIRCULAR
-            ),
-            Producto(
-                id = 16,
-                codigo = "TE002",
-                nombre = "Torta Especial de Boda",
-                descripcion = "Elegante y deliciosa, esta torta está diseñada para ser el centro de atención en cualquier boda.",
-                precio = 60000.0,
-                imagenUrl = "💒",
-                tipo = TipoProducto.TORTA,
-                categoria = "TE",
-                tamano = Tamano.GRANDE,
-                forma = FormaProducto.CIRCULAR
-            )
+    suspend fun obtenerTodosLosProductos(): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.getProductos() },
+            fallback = { localProducts },
+            errorMessage = "Error obtenerTodosLosProductos"
         )
     }
 
-    fun obtenerProductosDestacados(): List<Producto> {
-        return obtenerTodosLosProductos().take(6)
+    suspend fun obtenerProductosDestacados(): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.getProductos().take(6) },
+            fallback = { localProducts.take(4) },
+            errorMessage = "Error obtenerProductosDestacados"
+        )
     }
 
-    fun obtenerProductosPorCategoria(categoriaId: String): List<Producto> {
-        return obtenerTodosLosProductos().filter { it.categoria == categoriaId }
+    suspend fun obtenerProductosPorCategoria(categoriaId: String): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.getProductosPorCategoria(categoriaId) },
+            fallback = { localProducts.filter { it.categoria == categoriaId } },
+            errorMessage = "Error obtenerProductosPorCategoria: $categoriaId"
+        )
     }
 
-    fun obtenerProductoPorId(id: Int): Producto? {
-        return obtenerTodosLosProductos().find { it.id == id }
+    suspend fun obtenerProductosPorForma(forma: String): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.getProductosPorForma(forma) },
+            fallback = { localProducts.filter { it.forma?.name == forma } },
+            errorMessage = "Error obtenerProductosPorForma: $forma"
+        )
     }
 
-    fun obtenerProductoPorCodigo(codigo: String): Producto? {
-        return obtenerTodosLosProductos().find { it.codigo == codigo }
+    suspend fun obtenerProductosPersonalizables(): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.getProductosPersonalizables() },
+            fallback = { localProducts.filter { it.permitePersonalizacion == true } },
+            errorMessage = "Error obtenerProductosPersonalizables"
+        )
+    }
+
+    suspend fun obtenerProductosSinAzucar(): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.getProductosSinAzucar() },
+            fallback = { localProducts.take(2) }, // Ejemplo: algunos productos sin azúcar
+            errorMessage = "Error obtenerProductosSinAzucar"
+        )
+    }
+
+    suspend fun busquedaAvanzada(
+        categoria: String? = null,
+        personalizable: Boolean? = null
+    ): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.busquedaAvanzada(categoria, personalizable) },
+            fallback = {
+                localProducts.filter { producto ->
+                    (categoria == null || producto.categoria == categoria) &&
+                    (personalizable == null || producto.permitePersonalizacion == personalizable)
+                }
+            },
+            errorMessage = "Error busquedaAvanzada: categoria=$categoria, personalizable=$personalizable"
+        )
+    }
+
+    suspend fun buscarProductos(query: String): List<Producto> = withContext(Dispatchers.IO) {
+        safeApiCall(
+            apiCall = { RetrofitClient.apiService.buscarProductos(query) },
+            fallback = {
+                localProducts.filter { producto ->
+                    producto.nombre?.contains(query, ignoreCase = true) == true ||
+                    producto.descripcion?.contains(query, ignoreCase = true) == true
+                }
+            },
+            errorMessage = "Error buscarProductos: $query"
+        )
+    }
+
+    suspend fun obtenerProductoPorCodigo(codigo: String): Producto? = withContext(Dispatchers.IO) {
+        try {
+            Log.d(TAG, "obtenerProductoPorCodigo: Buscando código '$codigo' en la API")
+            val productos = RetrofitClient.apiService.getProductos()
+            Log.d(TAG, "obtenerProductoPorCodigo: API devolvió ${productos.size} productos")
+
+            // Log de códigos disponibles para depuración
+            if (productos.isNotEmpty()) {
+                Log.d(TAG, "Códigos disponibles: ${productos.map { it.codigo }.joinToString(", ")}")
+            }
+
+            val productoEncontrado = productos.find { it.codigo == codigo }
+            if (productoEncontrado != null) {
+                Log.d(TAG, "obtenerProductoPorCodigo: Producto encontrado en API: ${productoEncontrado.nombre}")
+            } else {
+                Log.w(TAG, "obtenerProductoPorCodigo: Producto con código '$codigo' NO encontrado en API, buscando en local")
+                val productoLocal = localProducts.find { it.codigo == codigo }
+                if (productoLocal != null) {
+                    Log.d(TAG, "obtenerProductoPorCodigo: Producto encontrado en local: ${productoLocal.nombre}")
+                    return@withContext productoLocal
+                } else {
+                    Log.e(TAG, "obtenerProductoPorCodigo: Producto con código '$codigo' NO encontrado ni en API ni en local")
+                    Log.d(TAG, "Códigos locales disponibles: ${localProducts.map { it.codigo }.joinToString(", ")}")
+                }
+            }
+            productoEncontrado
+        } catch (e: Exception) {
+            Log.e(TAG, "Error obtenerProductoPorCodigo: $codigo -> ${e.message}", e)
+            val productoLocal = localProducts.find { it.codigo == codigo }
+            if (productoLocal != null) {
+                Log.d(TAG, "obtenerProductoPorCodigo: Usando producto local por error: ${productoLocal.nombre}")
+            }
+            productoLocal
+        }
+    }
+
+    suspend fun obtenerProductoPorId(id: Int): Producto? = withContext(Dispatchers.IO) {
+        try {
+            val productos = RetrofitClient.apiService.getProductos()
+            productos.find { it.id == id }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error obtenerProductoPorId: $id -> ${e.message}", e)
+            localProducts.find { it.id == id }
+        }
+    }
+
+    /**
+     * Método auxiliar para hacer llamadas seguras a la API con respaldo local
+     */
+    private suspend fun <T> safeApiCall(
+        apiCall: suspend () -> T,
+        fallback: suspend () -> T,
+        errorMessage: String
+    ): T {
+        return try {
+            val result = apiCall()
+            if (result == null) {
+                Log.w(TAG, "$errorMessage: API devolvió null, usando fallback")
+                fallback()
+            } else {
+                result
+            }
+        } catch (e: SocketTimeoutException) {
+            Log.e(TAG, "$errorMessage: Timeout de conexión", e)
+            fallback()
+        } catch (e: IOException) {
+            Log.e(TAG, "$errorMessage: Error de red", e)
+            fallback()
+        } catch (e: HttpException) {
+            Log.e(TAG, "$errorMessage: Error HTTP ${e.code()}", e)
+            fallback()
+        } catch (e: Exception) {
+            Log.e(TAG, "$errorMessage: Error inesperado", e)
+            fallback()
+        }
+    }
+
+    private fun crearProductosLocal(): List<Producto> {
+        return listOf(
+            Producto(
+                id = 1,
+                codigo = "TORTA-CHOC-001",
+                nombre = "Torta de Chocolate Premium",
+                descripcion = "Exquisita torta de chocolate con cobertura de ganache y decoración artesanal",
+                precio = 25000.0,
+                imagenUrl = "🎂",
+                tipo = TipoProducto.TORTA,
+                categoria = "tortas",
+                tamano = Tamano.GRANDE,
+                forma = FormaProducto.CIRCULAR,
+                permitePersonalizacion = true
+            ),
+            Producto(
+                id = 2,
+                codigo = "PASTEL-RV-002",
+                nombre = "Pastel Red Velvet",
+                descripcion = "Suave pastel red velvet con queso crema y frutos rojos frescos",
+                precio = 28000.0,
+                imagenUrl = "🍰",
+                tipo = TipoProducto.PASTEL,
+                categoria = "pasteles",
+                tamano = Tamano.MEDIANO,
+                forma = FormaProducto.CUADRADA,
+                permitePersonalizacion = true
+            ),
+            Producto(
+                id = 3,
+                codigo = "CUP-VAR-003",
+                nombre = "Cupcakes Variados",
+                descripcion = "Set de 6 cupcakes con sabores chocolate, vainilla y fresa",
+                precio = 15000.0,
+                imagenUrl = "🧁",
+                tipo = TipoProducto.POSTRE,
+                categoria = "postres",
+                tamano = Tamano.PEQUENO,
+                forma = FormaProducto.CIRCULAR,
+                permitePersonalizacion = false
+            ),
+            Producto(
+                id = 4,
+                codigo = "GALL-CHIP-004",
+                nombre = "Galletas Chocolate Chip",
+                descripcion = "Galletas caseras crujientes con chips de chocolate belga",
+                precio = 8000.0,
+                imagenUrl = "🍪",
+                tipo = TipoProducto.GALLETA,
+                categoria = "galletas",
+                tamano = Tamano.PEQUENO,
+                forma = FormaProducto.CIRCULAR,
+                permitePersonalizacion = false
+            ),
+            Producto(
+                id = 5,
+                codigo = "TORTA-VAIN-005",
+                nombre = "Torta de Vainilla Clásica",
+                descripcion = "Tradicional torta de vainilla con buttercream y decoración elegante",
+                precio = 22000.0,
+                imagenUrl = "🎂",
+                tipo = TipoProducto.TORTA,
+                categoria = "tortas",
+                tamano = Tamano.GRANDE,
+                forma = FormaProducto.RECTANGULAR,
+                permitePersonalizacion = true
+            ),
+            Producto(
+                id = 6,
+                codigo = "POSTRE-TRES-006",
+                nombre = "Tres Leches",
+                descripcion = "Delicioso postre tres leches con canela y crema chantilly",
+                precio = 18000.0,
+                imagenUrl = "🍮",
+                tipo = TipoProducto.POSTRE,
+                categoria = "postres",
+                tamano = Tamano.MEDIANO,
+                forma = FormaProducto.CUADRADA,
+                permitePersonalizacion = false
+            )
+        )
     }
 }

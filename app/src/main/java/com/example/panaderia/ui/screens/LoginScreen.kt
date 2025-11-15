@@ -8,6 +8,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,7 +23,11 @@ import com.example.panaderia.ui.theme.*
 
 @Composable
 fun LoginScreen(
-    onNavigateToRegistro: () -> Unit = {}
+    onNavigateToRegistro: () -> Unit = {},
+    onLogin: (email: String, password: String) -> Unit = { _, _ -> },
+    onGoogleSignIn: () -> Unit = {},
+    loading: Boolean = false,
+    error: String? = null
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -107,7 +113,7 @@ fun LoginScreen(
                     trailingIcon = {
                         IconButton(onClick = { passwordVisible = !passwordVisible }) {
                             Icon(
-                                imageVector = if (passwordVisible) Icons.Default.Lock else Icons.Default.Lock,
+                                imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                                 contentDescription = if (passwordVisible) "Ocultar contraseña" else "Mostrar contraseña",
                                 tint = Chocolate
                             )
@@ -163,7 +169,7 @@ fun LoginScreen(
 
         // Botón de iniciar sesión
         Button(
-            onClick = { /* TODO: Implementar login */ },
+            onClick = { onLogin(email, password) },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp),
@@ -173,13 +179,39 @@ fun LoginScreen(
             ),
             shape = RoundedCornerShape(12.dp)
         ) {
-            Text(
-                text = "Iniciar Sesión",
-                style = MaterialTheme.typography.titleMedium
-            )
+            if (loading) {
+                CircularProgressIndicator(color = CremaPastel, modifier = Modifier.size(20.dp))
+            } else {
+                Text(
+                    text = "Iniciar Sesión",
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // Botón Google
+        OutlinedButton(
+            onClick = onGoogleSignIn,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = Chocolate),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Icon(Icons.Default.AccountCircle, contentDescription = null, tint = Chocolate)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(text = "Continuar con Google", style = MaterialTheme.typography.bodyMedium)
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        // Mensaje de error
+        error?.takeIf { it.isNotBlank() }?.let { errorText ->
+            Text(text = errorText, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            Spacer(modifier = Modifier.height(8.dp))
+        }
 
         // Link a registro
         Row(

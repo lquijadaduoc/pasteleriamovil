@@ -9,4 +9,4 @@ val Chocolate = Color(0xFF8B4513)
 val MarronOscuro = Color(0xFF5D4037)
 val GrisClaro = Color(0xFFB0BEC5)
 val DoradoSuave = Color(0xFFFFD700)
-
+val CafePastel = Color(0xFFD4A574) // Nuevo color café pastel suave para botones

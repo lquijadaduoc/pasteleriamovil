@@ -81,7 +81,7 @@ fun ProductoCard(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = producto.imagenUrl,
+                    text = producto.imagenUrl?.takeIf { it.isNotBlank() } ?: "🎂",
                     style = MaterialTheme.typography.displayLarge
                 )
             }
@@ -90,7 +90,7 @@ fun ProductoCard(
 
             // Nombre del producto
             Text(
-                text = producto.nombre,
+                text = producto.nombre?.takeIf { it.isNotBlank() } ?: "Producto sin nombre",
                 style = MaterialTheme.typography.titleMedium,
                 color = Chocolate,
                 maxLines = 2,
@@ -102,7 +102,7 @@ fun ProductoCard(
 
             // Descripción
             Text(
-                text = producto.descripcion,
+                text = producto.descripcion?.takeIf { it.isNotBlank() } ?: "Delicioso producto de nuestra panadería",
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -115,8 +115,9 @@ fun ProductoCard(
 
             // Precio
             val formatoPrecio = NumberFormat.getCurrencyInstance(Locale("es", "CL"))
+            val precio = producto.precio ?: 0.0
             Text(
-                text = formatoPrecio.format(producto.precio),
+                text = formatoPrecio.format(precio),
                 style = MaterialTheme.typography.titleLarge,
                 color = Chocolate,
                 modifier = Modifier.fillMaxWidth()
@@ -124,4 +125,3 @@ fun ProductoCard(
         }
     }
 }
-

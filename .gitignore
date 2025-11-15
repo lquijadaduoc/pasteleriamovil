@@ -52,3 +52,5 @@ obj/
 # Logs
 *.log
 
+# Scripts
+*.sh

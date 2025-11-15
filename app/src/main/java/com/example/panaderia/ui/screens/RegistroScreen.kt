@@ -8,6 +8,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,7 +23,10 @@ import com.example.panaderia.ui.theme.*
 
 @Composable
 fun RegistroScreen(
-    onNavigateToLogin: () -> Unit = {}
+    onNavigateToLogin: () -> Unit = {},
+    onRegister: (name: String, email: String, password: String, fechaNacimiento: String, codigoPromocional: String?) -> Unit = { _, _, _, _, _ -> },
+    loading: Boolean = false,
+    error: String? = null
 ) {
     var nombre by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -182,7 +187,7 @@ fun RegistroScreen(
                     trailingIcon = {
                         IconButton(onClick = { passwordVisible = !passwordVisible }) {
                             Icon(
-                                imageVector = if (passwordVisible) Icons.Default.Lock else Icons.Default.Lock,
+                                imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                                 contentDescription = if (passwordVisible) "Ocultar contraseña" else "Mostrar contraseña",
                                 tint = Chocolate
                             )
@@ -217,7 +222,7 @@ fun RegistroScreen(
                     trailingIcon = {
                         IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
                             Icon(
-                                imageVector = if (confirmPasswordVisible) Icons.Default.Lock else Icons.Default.Lock,
+                                imageVector = if (confirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                                 contentDescription = if (confirmPasswordVisible) "Ocultar contraseña" else "Mostrar contraseña",
                                 tint = Chocolate
                             )
@@ -310,8 +315,8 @@ fun RegistroScreen(
                 }
 
                 if (isValid) {
-                    // Mostrar modal de éxito
-                    showSuccessDialog = true
+                    // Llamar al callback para registrar
+                    onRegister(nombre.trim(), email.trim(), password, fechaNacimiento.trim(), codigoPromocional.trim().ifBlank { null })
                 }
             },
             modifier = Modifier
@@ -323,10 +328,22 @@ fun RegistroScreen(
             ),
             shape = RoundedCornerShape(12.dp)
         ) {
-            Text(
-                text = "Registrarse",
-                style = MaterialTheme.typography.titleMedium
-            )
+            if (loading) {
+                CircularProgressIndicator(color = CremaPastel, modifier = Modifier.size(20.dp))
+            } else {
+                Text(
+                    text = "Registrarse",
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // Mensaje de error
+        error?.takeIf { it.isNotBlank() }?.let { errorText ->
+            Text(text = errorText, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            Spacer(modifier = Modifier.height(8.dp))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -401,62 +418,12 @@ fun RegistroExitosoDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = "Tu cuenta ha sido creada con éxito",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MarronOscuro,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = RosaSuave
-                    ),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = "🎂 Bienvenido a",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MarronOscuro
-                        )
-                        Text(
-                            text = "Pastelería 1000 Sabores",
-                            style = MaterialTheme.typography.titleLarge,
-                            color = Chocolate,
-                            textAlign = TextAlign.Center
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Ya puedes disfrutar de todos nuestros productos y promociones especiales",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MarronOscuro,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
+                Text(text = "Bienvenido a Pastelería 1000 Sabores", style = MaterialTheme.typography.bodyMedium, color = MarronOscuro)
             }
         },
         confirmButton = {
-            Button(
-                onClick = onDismiss,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Chocolate,
-                    contentColor = CremaPastel
-                ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-            ) {
-                Text(
-                    text = "Iniciar Sesión",
-                    style = MaterialTheme.typography.titleMedium
-                )
+            TextButton(onClick = onDismiss) {
+                Text(text = "Continuar", color = Chocolate)
             }
         }
     )
