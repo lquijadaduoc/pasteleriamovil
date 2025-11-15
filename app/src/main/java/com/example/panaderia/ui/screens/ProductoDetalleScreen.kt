@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -25,11 +26,13 @@ import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductoDetalleScreen(
     productoId: String,
     viewModel: ProductoViewModel = viewModel(),
-    carritoViewModel: com.example.panaderia.viewmodel.CarritoViewModel = viewModel()
+    carritoViewModel: com.example.panaderia.viewmodel.CarritoViewModel = viewModel(),
+    onNavigateBack: () -> Unit = {}
 ) {
     val producto by viewModel.producto.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -43,6 +46,28 @@ fun ProductoDetalleScreen(
     }
 
     Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = producto?.nombre ?: "Detalle del Producto",
+                        color = Chocolate
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Volver",
+                            tint = Chocolate
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = CremaPastel
+                )
+            )
+        },
         snackbarHost = {
             SnackbarHost(snackbarHostState) { data ->
                 Snackbar(

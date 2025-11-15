@@ -216,26 +216,33 @@ private fun DashboardCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp),
+                .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f, fill = false)
             ) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Chocolate.copy(alpha = 0.7f)
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Chocolate.copy(alpha = 0.7f),
+                    maxLines = 2,
+                    softWrap = true
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = value,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
-                    color = Chocolate
+                    color = Chocolate,
+                    maxLines = 1,
+                    softWrap = false
                 )
             }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
             Card(
                 shape = RoundedCornerShape(12.dp),
                 colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.1f))
@@ -244,8 +251,8 @@ private fun DashboardCard(
                     imageVector = icon,
                     contentDescription = title,
                     modifier = Modifier
-                        .padding(12.dp)
-                        .size(32.dp),
+                        .padding(10.dp)
+                        .size(28.dp),
                     tint = color
                 )
             }

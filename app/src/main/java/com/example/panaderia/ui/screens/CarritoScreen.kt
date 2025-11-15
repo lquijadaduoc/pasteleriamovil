@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.panaderia.ui.components.ProductIcon
 import com.example.panaderia.ui.theme.*
 import com.example.panaderia.viewmodel.CarritoViewModel
 import java.text.NumberFormat
@@ -83,18 +84,12 @@ fun CarritoScreen(
                             .fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Emoji del producto
-                        Box(
-                            modifier = Modifier
-                                .size(80.dp)
-                                .background(RosaSuave),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = item.producto.imagenUrl ?: "🍰",
-                                style = MaterialTheme.typography.displayMedium
-                            )
-                        }
+                        // Icono del producto usando ProductIcon
+                        ProductIcon(
+                            producto = item.producto,
+                            size = 80.dp,
+                            backgroundColor = RosaSuave
+                        )
 
                         Spacer(modifier = Modifier.width(16.dp))
 

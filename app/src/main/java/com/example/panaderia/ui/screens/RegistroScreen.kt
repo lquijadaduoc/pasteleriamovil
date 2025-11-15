@@ -4,22 +4,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.panaderia.ui.components.*
 import com.example.panaderia.ui.theme.*
+import com.example.panaderia.utils.ValidationUtils
 
 @Composable
 fun RegistroScreen(
@@ -32,30 +28,18 @@ fun RegistroScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
-    var fechaNacimiento by remember { mutableStateOf("") }
+    var edad by remember { mutableStateOf("") }
     var codigoPromocional by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
-    var confirmPasswordVisible by remember { mutableStateOf(false) }
+    var attemptedRegister by remember { mutableStateOf(false) }
 
-    // Estados de validación
-    var nombreError by remember { mutableStateOf("") }
-    var emailError by remember { mutableStateOf("") }
-    var passwordError by remember { mutableStateOf("") }
-    var confirmPasswordError by remember { mutableStateOf("") }
-    var fechaNacimientoError by remember { mutableStateOf("") }
+    // Validar todos los campos
+    val nombreValido = ValidationUtils.isNotEmpty(nombre) && ValidationUtils.isOnlyLetters(nombre)
+    val emailValido = ValidationUtils.isValidEmail(email)
+    val passwordValido = ValidationUtils.isValidPassword(password)
+    val passwordsCoinciden = ValidationUtils.passwordsMatch(password, confirmPassword) && confirmPassword.isNotEmpty()
+    val edadValida = edad.isEmpty() || ValidationUtils.isValidAge(edad)
 
-    // Estado del modal de éxito
-    var showSuccessDialog by remember { mutableStateOf(false) }
-
-    // Modal de éxito
-    if (showSuccessDialog) {
-        RegistroExitosoDialog(
-            onDismiss = {
-                showSuccessDialog = false
-                onNavigateToLogin()
-            }
-        )
-    }
+    val canRegister = nombreValido && emailValido && passwordValido && passwordsCoinciden && edadValida
 
     Column(
         modifier = Modifier
@@ -99,157 +83,70 @@ fun RegistroScreen(
             Column(
                 modifier = Modifier.padding(20.dp)
             ) {
-                // Nombre completo
-                OutlinedTextField(
+                // Nombre completo con validación
+                ValidatedNameField(
                     value = nombre,
-                    onValueChange = {
-                        nombre = it
-                        nombreError = ""
-                    },
-                    label = { Text("Nombre Completo") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Person, contentDescription = null, tint = Chocolate)
-                    },
-                    isError = nombreError.isNotEmpty(),
-                    supportingText = if (nombreError.isNotEmpty()) {
-                        { Text(nombreError, color = MaterialTheme.colorScheme.error) }
-                    } else null,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
-                    )
+                    onValueChange = { nombre = it },
+                    label = "Nombre Completo",
+                    showError = attemptedRegister
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Email
-                OutlinedTextField(
+                // Email con validación
+                ValidatedEmailField(
                     value = email,
-                    onValueChange = {
-                        email = it
-                        emailError = ""
-                    },
-                    label = { Text("Correo Electrónico") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Email, contentDescription = null, tint = Chocolate)
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    isError = emailError.isNotEmpty(),
-                    supportingText = if (emailError.isNotEmpty()) {
-                        { Text(emailError, color = MaterialTheme.colorScheme.error) }
-                    } else null,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
-                    )
+                    onValueChange = { email = it },
+                    showError = attemptedRegister
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Fecha de nacimiento
-                OutlinedTextField(
-                    value = fechaNacimiento,
-                    onValueChange = {
-                        fechaNacimiento = it
-                        fechaNacimientoError = ""
-                    },
-                    label = { Text("Fecha de Nacimiento (DD/MM/AAAA)") },
-                    leadingIcon = {
-                        Icon(Icons.Default.DateRange, contentDescription = null, tint = Chocolate)
-                    },
-                    isError = fechaNacimientoError.isNotEmpty(),
-                    supportingText = if (fechaNacimientoError.isNotEmpty()) {
-                        { Text(fechaNacimientoError, color = MaterialTheme.colorScheme.error) }
-                    } else null,
-                    placeholder = { Text("25/12/1990") },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
-                    )
+                // Edad con validación
+                ValidatedAgeField(
+                    value = edad,
+                    onValueChange = { edad = it },
+                    showError = attemptedRegister
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Contraseña
-                OutlinedTextField(
+                // Contraseña con validación
+                ValidatedPasswordField(
                     value = password,
-                    onValueChange = {
-                        password = it
-                        passwordError = ""
-                    },
-                    label = { Text("Contraseña") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Lock, contentDescription = null, tint = Chocolate)
-                    },
-                    trailingIcon = {
-                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                            Icon(
-                                imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                contentDescription = if (passwordVisible) "Ocultar contraseña" else "Mostrar contraseña",
-                                tint = Chocolate
-                            )
-                        }
-                    },
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    isError = passwordError.isNotEmpty(),
-                    supportingText = if (passwordError.isNotEmpty()) {
-                        { Text(passwordError, color = MaterialTheme.colorScheme.error) }
-                    } else null,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
-                    )
+                    onValueChange = { password = it },
+                    label = "Contraseña",
+                    showError = attemptedRegister
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Confirmar contraseña
-                OutlinedTextField(
+                ValidatedPasswordField(
                     value = confirmPassword,
-                    onValueChange = {
-                        confirmPassword = it
-                        confirmPasswordError = ""
-                    },
-                    label = { Text("Confirmar Contraseña") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Lock, contentDescription = null, tint = Chocolate)
-                    },
-                    trailingIcon = {
-                        IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
-                            Icon(
-                                imageVector = if (confirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                contentDescription = if (confirmPasswordVisible) "Ocultar contraseña" else "Mostrar contraseña",
-                                tint = Chocolate
-                            )
-                        }
-                    },
-                    visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    isError = confirmPasswordError.isNotEmpty(),
-                    supportingText = if (confirmPasswordError.isNotEmpty()) {
-                        { Text(confirmPasswordError, color = MaterialTheme.colorScheme.error) }
-                    } else null,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
-                    )
+                    onValueChange = { confirmPassword = it },
+                    label = "Confirmar Contraseña",
+                    showError = attemptedRegister
                 )
+
+                if (attemptedRegister && confirmPassword.isNotEmpty() && !passwordsCoinciden) {
+                    Text(
+                        text = "Las contraseñas no coinciden",
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(start = 16.dp, top = 4.dp)
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Código promocional
+                // Código promocional (opcional)
                 OutlinedTextField(
                     value = codigoPromocional,
                     onValueChange = { codigoPromocional = it },
-                    label = { Text("Código Promocional (Opcional)") },
+                    label = { Text("Código Promocional (opcional)") },
                     leadingIcon = {
-                        Icon(Icons.Default.Star, contentDescription = null, tint = Chocolate)
+                        Icon(Icons.Default.CardGiftcard, contentDescription = null, tint = Chocolate)
                     },
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -258,132 +155,61 @@ fun RegistroScreen(
                     )
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
-                Text(
-                    text = "💡 Usa el código FELICES50 para obtener 10% de descuento de por vida",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = GrisClaro,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
+                // Botón de registro
+                Button(
+                    onClick = {
+                        attemptedRegister = true
+                        if (canRegister) {
+                            onRegister(nombre, email, password, edad, codigoPromocional.ifEmpty { null })
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Chocolate
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    enabled = !loading
+                ) {
+                    if (loading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            color = CremaPastel
+                        )
+                    } else {
+                        Text(
+                            text = "Registrarse",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                }
             }
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Botón de registro
-        Button(
-            onClick = {
-                // Validar campos
-                var isValid = true
-
-                if (nombre.isBlank()) {
-                    nombreError = "El nombre es requerido"
-                    isValid = false
-                }
-
-                if (email.isBlank()) {
-                    emailError = "El correo electrónico es requerido"
-                    isValid = false
-                } else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    emailError = "Correo electrónico inválido"
-                    isValid = false
-                }
-
-                if (fechaNacimiento.isBlank()) {
-                    fechaNacimientoError = "La fecha de nacimiento es requerida"
-                    isValid = false
-                } else if (!fechaNacimiento.matches(Regex("\\d{2}/\\d{2}/\\d{4}"))) {
-                    fechaNacimientoError = "Formato inválido (DD/MM/AAAA)"
-                    isValid = false
-                }
-
-                if (password.isBlank()) {
-                    passwordError = "La contraseña es requerida"
-                    isValid = false
-                } else if (password.length < 6) {
-                    passwordError = "La contraseña debe tener al menos 6 caracteres"
-                    isValid = false
-                }
-
-                if (confirmPassword.isBlank()) {
-                    confirmPasswordError = "Debes confirmar tu contraseña"
-                    isValid = false
-                } else if (password != confirmPassword) {
-                    confirmPasswordError = "Las contraseñas no coinciden"
-                    isValid = false
-                }
-
-                if (isValid) {
-                    // Llamar al callback para registrar
-                    onRegister(nombre.trim(), email.trim(), password, fechaNacimiento.trim(), codigoPromocional.trim().ifBlank { null })
-                }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Chocolate,
-                contentColor = CremaPastel
-            ),
-            shape = RoundedCornerShape(12.dp)
+        // Link a login
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            if (loading) {
-                CircularProgressIndicator(color = CremaPastel, modifier = Modifier.size(20.dp))
-            } else {
-                Text(
-                    text = "Registrarse",
-                    style = MaterialTheme.typography.titleMedium
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // Mensaje de error
-        error?.takeIf { it.isNotBlank() }?.let { errorText ->
-            Text(text = errorText, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Información de promociones
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = DoradoSuave
+            Text(
+                text = "¿Ya tienes una cuenta? ",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MarronOscuro
             )
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp)
-            ) {
+            TextButton(onClick = onNavigateToLogin) {
                 Text(
-                    text = "🎉 Beneficios al registrarte:",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Chocolate
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "• 50% de descuento si tienes más de 50 años",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MarronOscuro
-                )
-                Text(
-                    text = "• Torta gratis en tu cumpleaños (estudiantes Duoc UC)",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MarronOscuro
-                )
-                Text(
-                    text = "• Acceso a promociones exclusivas",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MarronOscuro
+                    text = "Inicia Sesión",
+                    color = RosaSuave,
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
         }
-
-        Spacer(modifier = Modifier.height(32.dp))
     }
 }
 
@@ -393,38 +219,38 @@ fun RegistroExitosoDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = CremaPastel,
-        shape = RoundedCornerShape(24.dp),
         title = {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "🎉",
+                    text = "✓",
                     style = MaterialTheme.typography.displayLarge,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    color = Chocolate
                 )
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "¡Registro Exitoso!",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = Chocolate,
-                    textAlign = TextAlign.Center
+                    color = Chocolate
                 )
             }
         },
         text = {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
+            Text(
+                text = "Tu cuenta ha sido creada exitosamente. Ya puedes iniciar sesión.",
+                textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "Bienvenido a Pastelería 1000 Sabores", style = MaterialTheme.typography.bodyMedium, color = MarronOscuro)
-            }
+            )
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = "Continuar", color = Chocolate)
+            Button(
+                onClick = onDismiss,
+                colors = ButtonDefaults.buttonColors(containerColor = Chocolate)
+            ) {
+                Text("Ir a Iniciar Sesión")
             }
-        }
+        },
+        containerColor = CremaPastel
     )
 }

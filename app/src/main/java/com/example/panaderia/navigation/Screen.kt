@@ -21,4 +21,5 @@ sealed class Screen(val route: String, val title: String) {
     object CrearPedido : Screen("crear_pedido", "Crear Pedido")
     object MantenedorProductos : Screen("mantenedor_productos", "Mantenedor de Productos")
     object VentasDirectas : Screen("ventas_directas", "Ventas Directas")
+    object GestionPedidos : Screen("gestion_pedidos", "Gestión de Pedidos")
 }

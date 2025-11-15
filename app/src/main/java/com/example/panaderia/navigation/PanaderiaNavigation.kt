@@ -302,6 +302,10 @@ fun PanaderiaNavigation() {
                     VentasDirectasScreen()
                 }
 
+                composable(Screen.GestionPedidos.route) {
+                    GestionPedidosScreen()
+                }
+
                 composable(Screen.Usuarios.route) {
                     MantenedorUsuariosScreen()
                 }

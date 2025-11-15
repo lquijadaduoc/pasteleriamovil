@@ -182,6 +182,16 @@ fun NavigationDrawerContent(
                         onCloseDrawer()
                     }
                 )
+
+                DrawerMenuItem(
+                    icon = Icons.Default.Assignment,
+                    label = "Gestión de Pedidos",
+                    isSelected = currentRoute == Screen.GestionPedidos.route,
+                    onClick = {
+                        onNavigate(Screen.GestionPedidos.route)
+                        onCloseDrawer()
+                    }
+                )
             }
 
             Divider(modifier = Modifier.padding(vertical = 8.dp))

@@ -70,27 +70,18 @@ fun ProductoCard(
                 .padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Emoji como imagen del producto
-            Box(
-                modifier = Modifier
-                    .size(100.dp)
-                    .background(
-                        color = RosaSuave,
-                        shape = RoundedCornerShape(12.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = producto.imagenUrl?.takeIf { it.isNotBlank() } ?: "🎂",
-                    style = MaterialTheme.typography.displayLarge
-                )
-            }
+            // Usar el nuevo componente ProductIcon
+            ProductIcon(
+                producto = producto,
+                size = 100.dp,
+                backgroundColor = RosaSuave
+            )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // Nombre del producto
             Text(
-                text = producto.nombre?.takeIf { it.isNotBlank() } ?: "Producto sin nombre",
+                text = producto.nombre.takeIf { it.isNotBlank() } ?: "Producto sin nombre",
                 style = MaterialTheme.typography.titleMedium,
                 color = Chocolate,
                 maxLines = 2,
@@ -114,7 +105,7 @@ fun ProductoCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             // Precio
-            val formatoPrecio = NumberFormat.getCurrencyInstance(Locale("es", "CL"))
+            val formatoPrecio = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"))
             val precio = producto.precio ?: 0.0
             Text(
                 text = formatoPrecio.format(precio),

@@ -7,6 +7,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Note
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -15,9 +18,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.panaderia.ui.components.ValidatedPhoneField
 import com.example.panaderia.ui.theme.Chocolate
 import com.example.panaderia.ui.theme.CremaPastel
 import com.example.panaderia.ui.theme.RosaSuave
+import com.example.panaderia.utils.ValidationUtils
 import com.example.panaderia.viewmodel.CarritoViewModel
 import com.example.panaderia.viewmodel.CheckoutViewModel
 
@@ -36,6 +41,12 @@ fun CheckoutScreen(
     var direccion by remember { mutableStateOf("") }
     var telefono by remember { mutableStateOf("") }
     var notas by remember { mutableStateOf("") }
+    var attemptedCheckout by remember { mutableStateOf(false) }
+
+    // Validaciones
+    val direccionValida = ValidationUtils.isNotEmpty(direccion)
+    val telefonoValido = telefono.isEmpty() || ValidationUtils.isValidPhone(telefono)
+    val canCheckout = direccionValida && telefonoValido
 
     LaunchedEffect(orderSuccess) {
         if (orderSuccess) {
@@ -104,7 +115,7 @@ fun CheckoutScreen(
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = "Resumen del Pedido",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = Chocolate
                 )
@@ -118,14 +129,12 @@ fun CheckoutScreen(
                     ) {
                         Text(
                             text = "${item.producto.nombre} x${item.cantidad}",
-                            style = MaterialTheme.typography.bodyMedium,
                             color = Chocolate
                         )
                         Text(
                             text = "$${(item.producto.precio ?: 0.0) * item.cantidad}",
-                            style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
-                            color = RosaSuave
+                            color = Chocolate
                         )
                     }
                 }
@@ -152,94 +161,106 @@ fun CheckoutScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Formulario de datos de entrega
+        // Datos de envío
         Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = Color.White),
             shape = RoundedCornerShape(12.dp)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = "Datos de Entrega",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = Chocolate
+                    color = Chocolate,
+                    modifier = Modifier.padding(bottom = 16.dp)
                 )
-                Spacer(modifier = Modifier.height(12.dp))
 
+                // Dirección con validación
                 OutlinedTextField(
                     value = direccion,
                     onValueChange = { direccion = it },
-                    label = { Text("Dirección de entrega") },
+                    label = { Text("Dirección de Entrega *") },
+                    leadingIcon = {
+                        Icon(Icons.Default.Home, contentDescription = null, tint = Chocolate)
+                    },
                     modifier = Modifier.fillMaxWidth(),
+                    isError = attemptedCheckout && !direccionValida,
+                    supportingText = if (attemptedCheckout && !direccionValida) {
+                        { Text("La dirección es requerida", color = MaterialTheme.colorScheme.error) }
+                    } else null,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = RosaSuave,
-                        focusedLabelColor = RosaSuave
+                        focusedBorderColor = Chocolate,
+                        focusedLabelColor = Chocolate,
+                        cursorColor = Chocolate
                     )
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-                OutlinedTextField(
+                // Teléfono con validación
+                ValidatedPhoneField(
                     value = telefono,
                     onValueChange = { telefono = it },
-                    label = { Text("Teléfono de contacto") },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = RosaSuave,
-                        focusedLabelColor = RosaSuave
-                    )
+                    label = "Teléfono de Contacto",
+                    showError = attemptedCheckout
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
+                // Notas adicionales
                 OutlinedTextField(
                     value = notas,
                     onValueChange = { notas = it },
-                    label = { Text("Notas adicionales (opcional)") },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 3,
+                    label = { Text("Notas Adicionales (opcional)") },
+                    leadingIcon = {
+                        Icon(Icons.Default.Note, contentDescription = null, tint = Chocolate)
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp),
+                    maxLines = 4,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = RosaSuave,
-                        focusedLabelColor = RosaSuave
+                        focusedBorderColor = Chocolate,
+                        focusedLabelColor = Chocolate,
+                        cursorColor = Chocolate
                     )
                 )
             }
         }
 
-        if (error != null) {
-            Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Error message
+        error?.let {
             Card(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFF8D7DA))
             ) {
                 Text(
-                    text = "Error: $error",
+                    text = it,
                     modifier = Modifier.padding(16.dp),
                     color = Color(0xFF721C24)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
+        // Botón confirmar
         Button(
             onClick = {
-                if (direccion.isNotBlank() && telefono.isNotBlank()) {
-                    checkoutViewModel.crearPedido(
-                        items = items,
-                        direccion = direccion,
-                        telefono = telefono,
-                        notas = notas,
-                        total = total
-                    )
+                attemptedCheckout = true
+                if (canCheckout) {
+                    checkoutViewModel.crearPedido(items, direccion, telefono, notas, total)
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = RosaSuave),
-            enabled = !isProcessing && direccion.isNotBlank() && telefono.isNotBlank()
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Chocolate),
+            shape = RoundedCornerShape(12.dp),
+            enabled = !isProcessing && items.isNotEmpty()
         ) {
             if (isProcessing) {
                 CircularProgressIndicator(
@@ -247,6 +268,12 @@ fun CheckoutScreen(
                     color = Color.White
                 )
             } else {
+                Icon(
+                    imageVector = Icons.Default.ShoppingCart,
+                    contentDescription = null,
+                    tint = Color.White
+                )
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "Confirmar Pedido",
                     style = MaterialTheme.typography.titleMedium,
@@ -256,4 +283,3 @@ fun CheckoutScreen(
         }
     }
 }
-
