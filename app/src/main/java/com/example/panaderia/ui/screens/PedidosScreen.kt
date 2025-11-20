@@ -226,24 +226,35 @@ private fun PedidoExpandableCard(pedido: PedidoData) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         // Icono del producto
-                        ProductIcon(
-                            producto = item.producto,
-                            size = 50.dp,
-                            backgroundColor = RosaSuave
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(50.dp)
+                                .background(
+                                    color = RosaSuave,
+                                    shape = RoundedCornerShape(8.dp)
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = com.example.panaderia.utils.ProductIconHelper.getIconForProduct(
+                                    item.productoNombre ?: "Producto"
+                                ),
+                                fontSize = MaterialTheme.typography.headlineMedium.fontSize
+                            )
+                        }
 
                         Spacer(modifier = Modifier.width(12.dp))
 
                         // Información del producto
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "${item.producto.nombre} x${item.cantidad}",
+                                text = "${item.productoNombre ?: "Producto"} x${item.cantidad}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = Chocolate
                             )
                             Text(
-                                text = formatoPrecio.format(item.producto.precio ?: 0.0),
+                                text = formatoPrecio.format(item.precioUnitario),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = GrisClaro
                             )
