@@ -32,29 +32,80 @@ class AuthRepository(private val context: Context) {
                     .build()
                 it.updateProfile(profileUpdates).await()
 
-                // Guardar metadata en Firestore
+                // Guardar metadata en Firestore con la estructura correcta
+                val currentTime = com.google.firebase.Timestamp.now()
                 val userMap = hashMapOf(
-                    "uid" to it.uid,
-                    "name" to name,
+                    "activo" to true,
+                    "apellido" to "",
+                    "createdAt" to currentTime,
+                    "displayName" to name,
                     "email" to email,
                     "fechaNacimiento" to fechaNacimiento,
-                    "promoCode" to (promoCode ?: ""),
-                    "role" to "user"
+                    "isAdmin" to false,
+                    "lastLogin" to currentTime,
+                    "nombre" to name,
+                    "provider" to "email",
+                    "telefono" to "",
+                    "updatedAt" to currentTime,
+                    "userType" to "user"
                 )
                 db.collection("users").document(it.uid).set(userMap).await()
             }
             Result.success(user)
         } catch (e: Exception) {
-            Result.failure(e)
+            Result.failure(Exception(translateFirebaseError(e.message ?: "")))
         }
     }
 
     suspend fun signInWithEmail(email: String, password: String): Result<FirebaseUser?> {
         return try {
             val result = auth.signInWithEmailAndPassword(email, password).await()
+            // Actualizar lastLogin
+            result.user?.let { user ->
+                db.collection("users").document(user.uid)
+                    .update("lastLogin", com.google.firebase.Timestamp.now())
+                    .await()
+            }
             Result.success(result.user)
         } catch (e: Exception) {
-            Result.failure(e)
+            Result.failure(Exception(translateFirebaseError(e.message ?: "")))
+        }
+    }
+
+    private fun translateFirebaseError(errorMessage: String): String {
+        return when {
+            errorMessage.contains("no user record", ignoreCase = true) ||
+            errorMessage.contains("user not found", ignoreCase = true) ->
+                "No existe una cuenta con este correo electrónico"
+
+            errorMessage.contains("wrong password", ignoreCase = true) ||
+            errorMessage.contains("password is invalid", ignoreCase = true) ->
+                "Contraseña incorrecta"
+
+            errorMessage.contains("email already in use", ignoreCase = true) ->
+                "Este correo electrónico ya está registrado"
+
+            errorMessage.contains("weak password", ignoreCase = true) ->
+                "La contraseña debe tener al menos 6 caracteres"
+
+            errorMessage.contains("invalid email", ignoreCase = true) ||
+            errorMessage.contains("badly formatted", ignoreCase = true) ->
+                "El formato del correo electrónico no es válido"
+
+            errorMessage.contains("network", ignoreCase = true) ||
+            errorMessage.contains("connection", ignoreCase = true) ->
+                "Error de conexión. Verifica tu conexión a internet"
+
+            errorMessage.contains("too many requests", ignoreCase = true) ->
+                "Demasiados intentos fallidos. Intenta de nuevo más tarde"
+
+            errorMessage.contains("user disabled", ignoreCase = true) ->
+                "Esta cuenta ha sido deshabilitada"
+
+            errorMessage.contains("operation not allowed", ignoreCase = true) ->
+                "Esta operación no está permitida"
+
+            else -> "Error de autenticación: $errorMessage"
         }
     }
 
@@ -67,18 +118,34 @@ class AuthRepository(private val context: Context) {
             user?.let {
                 val doc = db.collection("users").document(it.uid).get().await()
                 if (!doc.exists()) {
+                    val currentTime = com.google.firebase.Timestamp.now()
+                    val displayName = it.displayName ?: ""
                     val userMap = hashMapOf(
-                        "uid" to it.uid,
-                        "name" to (it.displayName ?: ""),
+                        "activo" to true,
+                        "apellido" to "",
+                        "createdAt" to currentTime,
+                        "displayName" to displayName,
                         "email" to (it.email ?: ""),
-                        "role" to "user"
+                        "fechaNacimiento" to null,
+                        "isAdmin" to false,
+                        "lastLogin" to currentTime,
+                        "nombre" to displayName,
+                        "provider" to "google",
+                        "telefono" to "",
+                        "updatedAt" to currentTime,
+                        "userType" to "user"
                     )
                     db.collection("users").document(it.uid).set(userMap).await()
+                } else {
+                    // Actualizar lastLogin si ya existe
+                    db.collection("users").document(it.uid)
+                        .update("lastLogin", com.google.firebase.Timestamp.now())
+                        .await()
                 }
             }
             Result.success(user)
         } catch (e: Exception) {
-            Result.failure(e)
+            Result.failure(Exception(translateFirebaseError(e.message ?: "")))
         }
     }
 
@@ -90,7 +157,9 @@ class AuthRepository(private val context: Context) {
         return try {
             val doc = db.collection("users").document(uid).get().await()
             if (doc.exists()) {
-                val role = doc.getString("role") ?: "user"
+                val isAdmin = doc.getBoolean("isAdmin") ?: false
+                val userType = doc.getString("userType") ?: "user"
+                val role = if (isAdmin) "admin" else userType
                 Result.success(role)
             } else {
                 Result.success("user")
@@ -104,8 +173,8 @@ class AuthRepository(private val context: Context) {
         return try {
             val doc = db.collection("users").document(uid).get().await()
             if (doc.exists()) {
-                val name = doc.getString("name") ?: "Usuario"
-                Result.success(name)
+                val nombre = doc.getString("nombre") ?: "Usuario"
+                Result.success(nombre)
             } else {
                 Result.success("Usuario")
             }

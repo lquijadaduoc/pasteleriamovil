@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -12,18 +11,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.panaderia.ui.theme.*
 
 @Composable
 fun ContactoScreen() {
-    var nombre by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
-    var telefono by remember { mutableStateOf("") }
-    var mensaje by remember { mutableStateOf("") }
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -60,7 +53,8 @@ fun ContactoScreen() {
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
                 containerColor = RosaSuave
-            )
+            ),
+            elevation = CardDefaults.cardElevation(4.dp)
         ) {
             Column(
                 modifier = Modifier.padding(20.dp)
@@ -68,7 +62,7 @@ fun ContactoScreen() {
                 ContactInfoRow(
                     icon = Icons.Default.Place,
                     title = "Dirección",
-                    info = "Santiago, Chile"
+                    info = "Av. Los Carrera 500\nQuilpué, Chile"
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 ContactInfoRow(
@@ -80,20 +74,20 @@ fun ContactoScreen() {
                 ContactInfoRow(
                     icon = Icons.Default.Email,
                     title = "Email",
-                    info = "info@1000sabores.cl"
+                    info = "team13@gruporeact.duocuc.cl"
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 ContactInfoRow(
                     icon = Icons.Default.DateRange,
-                    title = "Horario",
-                    info = "Lunes a Sábado: 9:00 - 20:00"
+                    title = "Horarios de Atención",
+                    info = "Lunes a Viernes: 8:00 - 20:00\nSábados: 8:00 - 18:00\nDomingos: 9:00 - 15:00"
                 )
             }
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Formulario de contacto
+        // Redes sociales
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -106,113 +100,70 @@ fun ContactoScreen() {
                 modifier = Modifier.padding(20.dp)
             ) {
                 Text(
-                    text = "Envíanos un Mensaje",
+                    text = "Síguenos en Redes Sociales",
                     style = MaterialTheme.typography.titleLarge,
-                    color = Chocolate
+                    color = Chocolate,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
-                // Nombre
-                OutlinedTextField(
-                    value = nombre,
-                    onValueChange = { nombre = it },
-                    label = { Text("Nombre") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Person, contentDescription = null, tint = Chocolate)
-                    },
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    SocialMediaButton(
+                        icon = Icons.Default.Share,
+                        label = "Facebook",
+                        onClick = { /* TODO: Open Facebook */ }
                     )
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Email
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    label = { Text("Correo Electrónico") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Email, contentDescription = null, tint = Chocolate)
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
+                    SocialMediaButton(
+                        icon = Icons.Default.PhotoCamera,
+                        label = "Instagram",
+                        onClick = { /* TODO: Open Instagram */ }
                     )
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Teléfono
-                OutlinedTextField(
-                    value = telefono,
-                    onValueChange = { telefono = it },
-                    label = { Text("Teléfono") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Phone, contentDescription = null, tint = Chocolate)
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
+                    SocialMediaButton(
+                        icon = Icons.Default.Phone,
+                        label = "WhatsApp",
+                        onClick = { /* TODO: Open WhatsApp */ }
                     )
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Mensaje
-                OutlinedTextField(
-                    value = mensaje,
-                    onValueChange = { mensaje = it },
-                    label = { Text("Mensaje") },
-                    leadingIcon = {
-                        Icon(Icons.Default.Edit, contentDescription = null, tint = Chocolate)
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(150.dp),
-                    maxLines = 5,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Chocolate,
-                        focusedLabelColor = Chocolate
-                    )
-                )
+                }
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(32.dp))
+    }
+}
 
-        // Botón de enviar
-        Button(
-            onClick = { /* TODO: Enviar mensaje */ },
+@Composable
+fun SocialMediaButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    onClick: () -> Unit
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        IconButton(
+            onClick = onClick,
             modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Chocolate,
-                contentColor = CremaPastel
-            ),
-            shape = RoundedCornerShape(12.dp)
+                .size(56.dp)
+                .background(RosaSuave, RoundedCornerShape(12.dp))
         ) {
             Icon(
-                imageVector = Icons.Default.Send,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = "Enviar Mensaje",
-                style = MaterialTheme.typography.titleMedium
+                imageVector = icon,
+                contentDescription = label,
+                tint = Chocolate,
+                modifier = Modifier.size(32.dp)
             )
         }
-
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = Chocolate
+        )
     }
 }
 

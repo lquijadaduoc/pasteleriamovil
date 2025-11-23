@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -51,6 +52,7 @@ fun PanaderiaNavigation() {
     }
 
     val context = LocalContext.current
+    var showLogoutDialog by remember { mutableStateOf(false) }
 
     // Launcher para Google Sign-In
     val googleSignInLauncher = rememberLauncherForActivityResult(
@@ -98,11 +100,7 @@ fun PanaderiaNavigation() {
                     scope.launch { drawerState.close() }
                 },
                 onSignOut = {
-                    authViewModel.signOut()
-                    carritoViewModel.vaciarCarrito()
-                    navController.navigate(Screen.Inicio.route) {
-                        popUpTo(0)
-                    }
+                    showLogoutDialog = true
                 }
             )
         }
@@ -315,5 +313,54 @@ fun PanaderiaNavigation() {
                 }
             }
         }
+    }
+
+    // AlertDialog de despedida al cerrar sesión
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = { showLogoutDialog = false },
+            title = {
+                Text(
+                    text = "¡Hasta pronto!",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Chocolate
+                )
+            },
+            text = {
+                Text(
+                    text = "Gracias por visitarnos. Esperamos verte pronto en Pastelería 1000 Sabores.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Chocolate
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showLogoutDialog = false
+                        authViewModel.signOut()
+                        carritoViewModel.vaciarCarrito()
+                        scope.launch { drawerState.close() }
+                        navController.navigate(Screen.Inicio.route) {
+                            popUpTo(0)
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Chocolate,
+                        contentColor = CremaPastel
+                    )
+                ) {
+                    Text("Aceptar")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showLogoutDialog = false }
+                ) {
+                    Text("Cancelar", color = Chocolate)
+                }
+            },
+            containerColor = CremaPastel,
+            tonalElevation = 8.dp
+        )
     }
 }

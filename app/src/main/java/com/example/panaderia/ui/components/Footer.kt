@@ -45,7 +45,7 @@ fun PanaderiaFooter() {
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Santiago, Chile",
+                    text = "Av. Los Carrera 500\nQuilpué, Chile",
                     style = MaterialTheme.typography.bodySmall,
                     color = CremaPastel,
                     textAlign = TextAlign.Center
@@ -83,7 +83,7 @@ fun PanaderiaFooter() {
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "info@1000sabores.cl",
+                    text = "team13@gruporeact.duocuc.cl",
                     style = MaterialTheme.typography.bodySmall,
                     color = CremaPastel,
                     textAlign = TextAlign.Center

@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.AsyncImage
 import com.example.panaderia.data.model.Producto
 import com.example.panaderia.ui.theme.CafePastel
 import com.example.panaderia.ui.theme.Chocolate
@@ -247,22 +246,8 @@ fun ProductoMantenedorCard(producto: Producto) {
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Imagen del producto
-            Card(
-                modifier = Modifier.size(80.dp),
-                shape = RoundedCornerShape(8.dp),
-                colors = CardDefaults.cardColors(containerColor = CremaPastel)
-            ) {
-                AsyncImage(
-                    model = producto.imagen ?: producto.imagenUrl,
-                    contentDescription = producto.nombre,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-
             Column(
                 modifier = Modifier.weight(1f)
             ) {

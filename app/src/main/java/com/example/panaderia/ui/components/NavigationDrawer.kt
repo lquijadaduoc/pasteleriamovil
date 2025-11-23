@@ -52,9 +52,12 @@ fun NavigationDrawerContent(
                     color = Chocolate
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                if (user != null) {
+                val displayUserName = (userName?.takeIf { it.isNotBlank() }
+                    ?: user?.displayName?.takeIf { it.isNotBlank() }
+                    ?: user?.email?.takeIf { it.isNotBlank() })
+                if (!displayUserName.isNullOrBlank()) {
                     Text(
-                        text = userName ?: user.displayName ?: user.email ?: "Usuario",
+                        text = displayUserName,
                         style = MaterialTheme.typography.titleMedium,
                         color = Chocolate,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
