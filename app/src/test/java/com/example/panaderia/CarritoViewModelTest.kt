@@ -1,7 +1,12 @@
 package com.example.panaderia
 
+import android.app.Application
+import android.content.Context
+import android.content.SharedPreferences
 import com.example.panaderia.data.model.Producto
 import com.example.panaderia.viewmodel.CarritoViewModel
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Before
 import org.junit.Test
 import org.junit.Assert.*
@@ -9,14 +14,48 @@ import org.junit.Assert.*
 /**
  * Pruebas unitarias para CarritoViewModel
  * Valida lógica del carrito de compras
+ *
+ * Nota: Usa MockK para crear un mock de Application y SharedPreferences
+ * ya que CarritoViewModel necesita Application context para la persistencia local
  */
 class CarritoViewModelTest {
 
     private lateinit var viewModel: CarritoViewModel
+    private lateinit var mockApplication: Application
+    private lateinit var mockContext: Context
+    private lateinit var mockSharedPreferences: SharedPreferences
+    private lateinit var mockEditor: SharedPreferences.Editor
 
     @Before
     fun setup() {
-        viewModel = CarritoViewModel()
+        // Mock de SharedPreferences y Editor
+        mockEditor = mockk(relaxed = true)
+        mockSharedPreferences = mockk(relaxed = true)
+
+        every { mockSharedPreferences.edit() } returns mockEditor
+        every { mockSharedPreferences.getString(any(), any()) } returns null
+        every { mockSharedPreferences.getBoolean(any(), any()) } returns false
+        every { mockSharedPreferences.getInt(any(), any()) } returns 0
+        every { mockSharedPreferences.getLong(any(), any()) } returns 0L
+        every { mockEditor.putString(any(), any()) } returns mockEditor
+        every { mockEditor.putBoolean(any(), any()) } returns mockEditor
+        every { mockEditor.putInt(any(), any()) } returns mockEditor
+        every { mockEditor.putLong(any(), any()) } returns mockEditor
+        every { mockEditor.apply() } returns Unit
+        every { mockEditor.commit() } returns true
+        every { mockEditor.remove(any()) } returns mockEditor
+        every { mockEditor.clear() } returns mockEditor
+
+        // Mock de Context
+        mockContext = mockk(relaxed = true)
+        every { mockContext.getSharedPreferences(any(), any()) } returns mockSharedPreferences
+
+        // Mock de Application
+        mockApplication = mockk(relaxed = true)
+        every { mockApplication.applicationContext } returns mockContext
+
+        // Crear ViewModel con el mock
+        viewModel = CarritoViewModel(mockApplication)
     }
 
     @Test
