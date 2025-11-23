@@ -5,6 +5,9 @@
     <!-- Permiso de Internet necesario para Retrofit y Firebase -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Permiso de Vibración para feedback táctil -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:name=".PanaderiaApp"
         android:allowBackup="true"

@@ -3,6 +3,7 @@ package com.example.panaderia.auth
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.panaderia.data.local.PreferencesManager
 import com.google.firebase.auth.FirebaseUser
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -10,6 +11,7 @@ import kotlinx.coroutines.launch
 
 class AuthViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = AuthRepository(application.applicationContext)
+    private val prefsManager = PreferencesManager(application.applicationContext)
 
     private val _currentUser = MutableStateFlow<FirebaseUser?>(repository.currentUser())
     val currentUser: StateFlow<FirebaseUser?> = _currentUser
@@ -26,15 +28,47 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error
 
+    init {
+        // Restaurar sesión guardada si existe
+        restaurarSesion()
+    }
+
+    /**
+     * Restaura la sesión guardada desde SharedPreferences
+     */
+    private fun restaurarSesion() {
+        if (prefsManager.estaLogueado() && prefsManager.obtenerRecordarSesion()) {
+            _userName.value = prefsManager.obtenerNombre()
+            _role.value = prefsManager.obtenerRol()
+            refreshUser()
+        }
+    }
+
     fun refreshUser() {
         _currentUser.value = repository.currentUser()
         viewModelScope.launch {
             _currentUser.value?.uid?.let { uid ->
                 val roleResult = repository.getUserRole(uid)
-                if (roleResult.isSuccess) _role.value = roleResult.getOrNull() else _role.value = "user"
+                if (roleResult.isSuccess) {
+                    _role.value = roleResult.getOrNull() ?: "user"
+                } else {
+                    _role.value = "user"
+                }
 
                 val nameResult = repository.getUserName(uid)
-                if (nameResult.isSuccess) _userName.value = nameResult.getOrNull()
+                if (nameResult.isSuccess) {
+                    _userName.value = nameResult.getOrNull()
+                }
+
+                // Guardar sesión localmente
+                _currentUser.value?.email?.let { email ->
+                    prefsManager.guardarSesion(
+                        userId = uid,
+                        email = email,
+                        nombre = _userName.value ?: "",
+                        rol = _role.value ?: "CLIENTE"
+                    )
+                }
             }
         }
     }
@@ -44,6 +78,9 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         _currentUser.value = null
         _role.value = null
         _userName.value = null
+
+        // Cerrar sesión local (mantiene carrito)
+        prefsManager.cerrarSesion()
     }
 
     fun registerWithEmail(name: String, email: String, password: String, fechaNacimiento: String, promoCode: String?) {
@@ -80,6 +117,14 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
 
                     val nameResult = repository.getUserName(uid)
                     if (nameResult.isSuccess) _userName.value = nameResult.getOrNull()
+
+                    // Guardar sesión localmente
+                    prefsManager.guardarSesion(
+                        userId = uid,
+                        email = email,
+                        nombre = _userName.value ?: "",
+                        rol = _role.value ?: "CLIENTE"
+                    )
                 }
             } else {
                 _error.value = res.exceptionOrNull()?.localizedMessage
