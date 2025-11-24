@@ -1,17 +1,4 @@
-# Archivos zip
 *.zip
-# Android Build
-build/
-*.apk
-*.aab
-*.ap_
-*.dex
-# IDE
-.idea/
-.gradle/
-local.properties
-# Keystore
 *.jks
-*.keystore
-# Google Services
-google-services.json
+build/
+local.properties
