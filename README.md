@@ -6,12 +6,8 @@
 
 ## 👥 Integrantes del Proyecto
 
-- **[Nombre del integrante 1]**
-- **[Nombre del integrante 2]**
-- **[Nombre del integrante 3]**
-- **[Nombre del integrante 4]**
-
-> ⚠️ **Nota:** Por favor, complete los nombres de los integrantes del equipo.
+- **Luis Quijada Muñoz**
+- **David Santibañez Roca**
 
 ---
 
@@ -536,6 +532,6 @@ Agradecimientos especiales a:
 ---
 
 <div align="center">
-  <p><strong>🍞 Panadería 1000 Sabores - Hecho con ❤️ por [Nombres del Equipo]</strong></p>
+  <p><strong>🍞 Panadería 1000 Sabores - Hecho con ❤️ por Luis Quijada Muñoz y David Santibañez Roca</strong></p>
 </div>
 
