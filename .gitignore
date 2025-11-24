@@ -1,56 +1,17 @@
-# Gradle files
-.gradle/
+# Archivos zip
+*.zip
+# Android Build
 build/
-gradle-wrapper.jar
-!gradle/wrapper/gradle-wrapper.jar
-
-# Local configuration file
-local.properties
-
-# IntelliJ IDEA
-*.iml
+*.apk
+*.aab
+*.ap_
+*.dex
+# IDE
 .idea/
-*.ipr
-*.iws
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Android Studio
-captures/
-.externalNativeBuild
-.cxx
-output.json
-
-# Keystore files
+.gradle/
+local.properties
+# Keystore
 *.jks
 *.keystore
-
 # Google Services
 google-services.json
-
-# Built application files
-*.apk
-*.ap_
-*.aab
-
-# Files for the ART/Dalvik VM
-*.dex
-
-# Java class files
-*.class
-
-# Generated files
-bin/
-gen/
-out/
-
-# NDK
-obj/
-
-# Logs
-*.log
-
-# Scripts
-*.sh
