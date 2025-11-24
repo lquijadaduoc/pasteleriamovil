@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "53240624161",
+    "project_id": "pasteleria-mil-sabores-d522b",
+    "storage_bucket": "pasteleria-mil-sabores-d522b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:53240624161:android:0499ef14120fdd34be1f60",
+        "android_client_info": {
+          "package_name": "com.example.panaderia"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "53240624161-i36qomnuk1d0ekac7vkfdalo9iu3favg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNtOIIntbj9EtfuKP7paZ6TBhutdhLRhY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "53240624161-i36qomnuk1d0ekac7vkfdalo9iu3favg.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+
